@@ -1,61 +1,87 @@
 ﻿using System;
 
-namespace Exercise13_2
+namespace Homework13_1
 {
-    public class BankTransaction
+    public class Building
     {
-        public decimal Amount { get; }
-        public DateTime Date { get; }
+        private static int _lastBuildingNumber = 0;
+        private readonly int _buildingNumber;
+        private double _height;
+        private int _floors;
+        private int _apartments;
+        private int _entrances;
 
-        public BankTransaction(decimal amount, DateTime date)
+        public Building(double height, int floors, int apartments, int entrances)
         {
-            Amount = amount;
-            Date = date;
-        }
-    }
-
-    public class BankAccount
-    {
-        private readonly BankTransaction[] _transactions = new BankTransaction[10];
-        private int _count = 0;
-
-        public void AddTransaction(BankTransaction transaction)
-        {
-            if (_count < _transactions.Length)
-                _transactions[_count++] = transaction;
+            _lastBuildingNumber++;
+            _buildingNumber = _lastBuildingNumber;
+            Height = height;
+            Floors = floors;
+            Apartments = apartments;
+            Entrances = entrances;
         }
 
-        public BankTransaction this[int index]
+        public int BuildingNumber => _buildingNumber;
+
+        public double Height
         {
-            get
-            {
-                if (index < 0 || index >= _count)
-                    throw new IndexOutOfRangeException();
-                return _transactions[index];
-            }
+            get => _height;
             set
             {
-                if (index < 0 || index >= _transactions.Length)
-                    throw new IndexOutOfRangeException();
-                _transactions[index] = value;
-                if (index >= _count) _count = index + 1;
+                if (value < 0) throw new ArgumentException();
+                _height = value;
             }
         }
 
-        public int TransactionCount => _count;
+        public int Floors
+        {
+            get => _floors;
+            set
+            {
+                if (value < 0) throw new ArgumentException();
+                _floors = value;
+            }
+        }
+
+        public int Apartments
+        {
+            get => _apartments;
+            set
+            {
+                if (value < 0) throw new ArgumentException();
+                _apartments = value;
+            }
+        }
+
+        public int Entrances
+        {
+            get => _entrances;
+            set
+            {
+                if (value < 0) throw new ArgumentException();
+                _entrances = value;
+            }
+        }
+
+        public double FloorHeight => Floors > 0 ? Height / Floors : 0;
+        public double ApartmentsPerEntrance => Entrances > 0 ? (double)Apartments / Entrances : 0;
+        public double ApartmentsPerFloor => Floors > 0 ? (double)Apartments / Floors : 0;
+
+        public override string ToString() =>
+            $"Здание №{BuildingNumber}: высота {Height} м, этажей {Floors}, квартир {Apartments}, подъездов {Entrances}";
     }
 
     class Program
     {
         static void Main(string[] args)
         {
-            BankAccount account = new BankAccount();
-            account.AddTransaction(new BankTransaction(500m, DateTime.Now.AddDays(-2)));
-            account.AddTransaction(new BankTransaction(-200m, DateTime.Now.AddDays(-1)));
-            Console.WriteLine($"Транзакция 0: {account[0].Amount} ({account[0].Date})");
-            Console.WriteLine($"Транзакция 1: {account[1].Amount} ({account[1].Date})");
-            account[1] = new BankTransaction(-250m, DateTime.Now);
-            Console.WriteLine($"Транзакция 1: {account[1].Amount}");
+            Building b1 = new Building(30.5, 10, 100, 4);
+            Building b2 = new Building(45.0, 15, 150, 5);
+            Console.WriteLine(b1);
+            Console.WriteLine(b2);
+            Console.WriteLine($"Высота этажа: {b1.FloorHeight:F2}");
+            Console.WriteLine($"Квартир в подъезде: {b1.ApartmentsPerEntrance:F2}");
+            Console.WriteLine($"Квартир на этаже: {b1.ApartmentsPerFloor:F2}");
         }
     }
 }
