@@ -61,7 +61,7 @@ namespace Homework13_2
             collection[1] = new Building(45.0, 15, 150, 5);
             Console.WriteLine(collection[0]);
             Console.WriteLine(collection[1]);
-            Console.WriteLine(collection[2] ?? "не задано");
+            Console.WriteLine(collection[2] != null ? collection[2].ToString() : "не задано");
         }
     }
 }
