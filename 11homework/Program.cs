@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Homework13_1
+namespace Homework13_2
 {
     public class Building
     {
@@ -15,73 +15,53 @@ namespace Homework13_1
         {
             _lastBuildingNumber++;
             _buildingNumber = _lastBuildingNumber;
-            Height = height;
-            Floors = floors;
-            Apartments = apartments;
-            Entrances = entrances;
+            _height = height;
+            _floors = floors;
+            _apartments = apartments;
+            _entrances = entrances;
         }
 
         public int BuildingNumber => _buildingNumber;
-
-        public double Height
-        {
-            get => _height;
-            set
-            {
-                if (value < 0) throw new ArgumentException();
-                _height = value;
-            }
-        }
-
-        public int Floors
-        {
-            get => _floors;
-            set
-            {
-                if (value < 0) throw new ArgumentException();
-                _floors = value;
-            }
-        }
-
-        public int Apartments
-        {
-            get => _apartments;
-            set
-            {
-                if (value < 0) throw new ArgumentException();
-                _apartments = value;
-            }
-        }
-
-        public int Entrances
-        {
-            get => _entrances;
-            set
-            {
-                if (value < 0) throw new ArgumentException();
-                _entrances = value;
-            }
-        }
-
-        public double FloorHeight => Floors > 0 ? Height / Floors : 0;
-        public double ApartmentsPerEntrance => Entrances > 0 ? (double)Apartments / Entrances : 0;
-        public double ApartmentsPerFloor => Floors > 0 ? (double)Apartments / Floors : 0;
+        public double Height => _height;
+        public int Floors => _floors;
+        public int Apartments => _apartments;
+        public int Entrances => _entrances;
 
         public override string ToString() =>
             $"Здание №{BuildingNumber}: высота {Height} м, этажей {Floors}, квартир {Apartments}, подъездов {Entrances}";
+    }
+
+    public class BuildingCollection
+    {
+        private readonly Building[] _buildings = new Building[10];
+
+        public Building this[int index]
+        {
+            get
+            {
+                if (index < 0 || index >= _buildings.Length)
+                    throw new IndexOutOfRangeException();
+                return _buildings[index];
+            }
+            set
+            {
+                if (index < 0 || index >= _buildings.Length)
+                    throw new IndexOutOfRangeException();
+                _buildings[index] = value;
+            }
+        }
     }
 
     class Program
     {
         static void Main(string[] args)
         {
-            Building b1 = new Building(30.5, 10, 100, 4);
-            Building b2 = new Building(45.0, 15, 150, 5);
-            Console.WriteLine(b1);
-            Console.WriteLine(b2);
-            Console.WriteLine($"Высота этажа: {b1.FloorHeight:F2}");
-            Console.WriteLine($"Квартир в подъезде: {b1.ApartmentsPerEntrance:F2}");
-            Console.WriteLine($"Квартир на этаже: {b1.ApartmentsPerFloor:F2}");
+            BuildingCollection collection = new BuildingCollection();
+            collection[0] = new Building(15.0, 5, 50, 2);
+            collection[1] = new Building(45.0, 15, 150, 5);
+            Console.WriteLine(collection[0]);
+            Console.WriteLine(collection[1]);
+            Console.WriteLine(collection[2] ?? "не задано");
         }
     }
 }
